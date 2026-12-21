@@ -101,10 +101,10 @@ FX-Global-Currency-Lakehouse-Pipeline/
 
 ## Analytical Insights Generated
 The final table loaded into PostgreSQL `(fct_fx_daily_analysis)` provides ready-to-query risk metrics:
-    - **Exchange Rates:** Daily quote against USD (`EUR`, `GBP`, `JPY`, `CAD`, `BRL`).
-    - `pct_change:` Daily price change percentage to measure daily market swings.
-    - `ma_7d` & `ma_30d:` Short- and medium-term trend identification.
-    - `vol_30d:` 30-day standard deviation tracking currency risk exposure for treasury  management.
+ - **Exchange Rates:** Daily quote against USD (`EUR`, `GBP`, `JPY`, `CAD`, `BRL`).
+ - `pct_change:` Daily price change percentage to measure daily market swings.
+ - `ma_7d` & `ma_30d:` Short- and medium-term trend identification.
+ - `vol_30d:` 30-day standard deviation tracking currency risk exposure for treasury  management.
 
 ---
 
