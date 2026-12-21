@@ -17,8 +17,9 @@ from config.setting import (
 logger = Log(__name__).get_logger()
 class MetricsAndLoad:
 
-    def __init__(self, path:Path):
+    def __init__(self, path:Path, save:Path):
         self.path = path 
+        self.save = save
     def read_silver(self)->pd.DataFrame:
         df = pd.read_parquet(self.path, engine='pyarrow')
         return df 
@@ -34,6 +35,10 @@ class MetricsAndLoad:
             df_gold[f"{col}_vol30"]= df_gold[col].rolling(window=30).std()
         logger.info('Transformacion completada')
         return df_gold
+    def save_gold(self,df_gold:pd.DataFrame):
+            self.save.parent.mkdir(parents=True, exist_ok=True)
+            df_gold.to_parquet(self.save, index=False)
+            logger.info(f"File añadido a {self.save}")
     def connection_db(self, df_gold:pd.DataFrame):
         logger.info('Se inicia conexion con la DB')
         uri = URL.create(
@@ -48,19 +53,17 @@ class MetricsAndLoad:
         try:
             logger.info('Se comienza con el seed a la DB')
             df_gold.to_sql(name=DB_TABLE,con=engine, if_exists='replace', index=False)
+            logger.info(f"Carga exitos {len(df_gold)} en la tabla {DB_TABLE}")
         except SQLAlchemyError as e:
-            logger.error("Se produjo un error en la conexion a la DB")
-            print(f"Error {e}")
-    def save_gold(self,df_gold:pd.DataFrame):
-        GOLD_FILE.parent.mkdir(parents=True, exist_ok=True)
-        df_gold.to_parquet(GOLD_FILE, index=False)
+            logger.error(f"Se produjo un error en la conexion a la DB: {e}")
+            raise
 
 if __name__=='__main__':
     response = MetricsAndLoad(path=SILVER_FILE)
     data = response.read_silver()
     stadists = response.calculate_metrics(data)
-    response.connection_db(stadists)
     response.save_gold(df_gold=stadists)
+    response.connection_db(stadists)
 
 
 

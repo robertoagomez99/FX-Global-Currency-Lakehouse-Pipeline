@@ -9,8 +9,9 @@ from config.logger import Log
 logger = Log(__name__).get_logger()
 class TransformData:
 
-    def __init__(self,path:Path):
+    def __init__(self,path:Path, save:Path):
         self.path = path 
+        self.save = save
     def read_value(self):
         logger.info(f'Se empieza a leer el archivo {self.path}')
         with open(self.path,'r',encoding='utf-8') as f:
@@ -36,9 +37,9 @@ class TransformData:
         logger.info(f'Validacion de datos superadas')
         return data
     def save_parquet(self,df:pd.DataFrame)->None:
-        SILVER_FILE.parent.mkdir(parents=True,exist_ok=True)
-        df.to_parquet(SILVER_FILE, index=False)
-        logger.info(f'Se guardo el file como parquet en {SILVER_FILE}')
+        self.save.parent.mkdir(parents=True,exist_ok=True)
+        df.to_parquet(self.save, index=False)
+        logger.info(f'Se guardo el file como parquet en {self.save}')
 if __name__=='__main__':
     respuesta = TransformData(BRONZE_FILE)
     data = respuesta.read_value()
