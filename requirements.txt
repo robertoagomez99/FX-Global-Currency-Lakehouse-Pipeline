@@ -3,3 +3,8 @@ pandas
 numpy
 pydantic 
 pytest
+ipykernel
+pyarrow
+sqlalchemy
+psycopg2-binary
+python-dotenv
