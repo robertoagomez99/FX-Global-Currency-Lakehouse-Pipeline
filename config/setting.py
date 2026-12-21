@@ -22,3 +22,7 @@ DB_PORT = int(os.getenv('DB_PORT', 5432))
 DB_TABLE = "fct_fx_daily_analysis"
 DB_NAME = os.getenv('DB_NAME')
 
+url = 'https://api.frankfurter.dev/v1/2026-06-01..2026-12-15'
+params = {"base":"USD",
+"symbols": "EUR,GBP,JPY,CAD,BRL"}
+
