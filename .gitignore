@@ -1,2 +1,6 @@
 *.venv
 .env
+*notebook/
+*__pycache__
+*data/
+*logs/
