@@ -15,6 +15,7 @@ class TransformData:
         df = pd.DataFrame.from_dict(rates, orient='index')
         df = df.reset_index().rename(columns={'index':'date'})
         df['date']= pd.to_datetime(df['date']).astype('datetime64[ns]')
+        df= df.sort_values(by='date').reset_index(drop=True)
         return df 
     def quality(self, data:pd.DataFrame)->pd.DataFrame:
         duplicated = data['date'].duplicated().sum()
@@ -29,13 +30,13 @@ class TransformData:
         data = df.to_parquet(save/'fx_rates_cleaned.parquet', index=False)
 
 path_dir = Path('/home/robertoagomez/Documentos/projects/data_engineering/FX-Global-Currency-Lakehouse-Pipeline/data/bronze/rates_2026.json')
-path_save = Path('/home/robertoagomez/Documentos/projects/data_engineering/FX-Global-Currency-Lakehouse-Pipeline/data/silver')
+path_silver = Path('/home/robertoagomez/Documentos/projects/data_engineering/FX-Global-Currency-Lakehouse-Pipeline/data/silver')
 if __name__=='__main__':
     respuesta = TransformData(path_dir)
     data = respuesta.read_value()
     df = respuesta.transformation(data)
     data_quality = respuesta.quality(df)
-    respuesta.save_parquet(df=data_quality,save=path_save)
+    respuesta.save_parquet(df=data_quality,save=path_silver)
 
 
 

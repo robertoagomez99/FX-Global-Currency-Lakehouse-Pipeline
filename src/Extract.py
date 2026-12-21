@@ -23,9 +23,9 @@ class ExtractData:
 url = 'https://api.frankfurter.dev/v1/2026-06-01..2026-12-15'
 params = {"base":"USD",
 "symbols": "EUR,GBP,JPY,CAD,BRL"}
-path_dir = Path('/home/robertoagomez/Documentos/projects/data_engineering/FX-Global-Currency-Lakehouse-Pipeline/data/bronze')
+path_bronze = Path('/home/robertoagomez/Documentos/projects/data_engineering/FX-Global-Currency-Lakehouse-Pipeline/data/bronze')
 if __name__=='__main__':
-    respuesta = ExtractData(url,params,path_dir)
+    respuesta = ExtractData(url,params,path_bronze)
     data = respuesta.init_data()
     respuesta.save_bronze(data)
 
